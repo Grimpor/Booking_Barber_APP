@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import 'package:booking_barber_app/database/booking_repository.dart';
+=======
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
 import 'package:booking_barber_app/screens/handle_booking_page.dart';
 import 'package:flutter/material.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -13,10 +16,16 @@ class BookingPage extends StatefulWidget {
 class _BookingPageState extends State<BookingPage> {
   DateTime selectedDay = DateTime.now(); //วันที่ถูกเลือกไปแล้ว
   DateTime focusedDay = DateTime.now(); //วันที่เลือก
+<<<<<<< HEAD
 
   String? selectedDate;
   String? selectedService; //รูปแบบการทำผมที่เลือก
   String? selectedTime; //เวลาที่ถูกเลือก
+=======
+  String? selectedTime; //เวลาที่ถูกเลือก
+  String? selectedService; //รูปแบบการทำผมที่เลือก
+  String? selectedDate;
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
   List<String> occupiedSlots = [];
 
   //รายการบริการของร้านทำผม
@@ -40,6 +49,7 @@ class _BookingPageState extends State<BookingPage> {
     '17:00 น.',
   ];
 
+<<<<<<< HEAD
   final BookingRepository repository = BookingRepository();
 
   Future<void> loadOccupiedSlot() async {
@@ -50,6 +60,14 @@ class _BookingPageState extends State<BookingPage> {
     setState(() {
       selectedDate = dateString;
       occupiedSlots = occupied;
+=======
+  Future<void> loadOccupiedSlot() async {
+    selectedDate = selectedDay.toIso8601String().split('T')[0];
+    //var occupied = occupiedSlots;
+
+    setState(() {
+      occupiedSlots = [];
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
       selectedTime = null;
     });
   }
@@ -78,6 +96,10 @@ class _BookingPageState extends State<BookingPage> {
                   selectedDay = stdDay;
                   focusedDay = fcsDay;
                 });
+<<<<<<< HEAD
+=======
+
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
                 loadOccupiedSlot();
               },
             ),

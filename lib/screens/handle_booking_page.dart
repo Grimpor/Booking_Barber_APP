@@ -1,12 +1,19 @@
+<<<<<<< HEAD
 // ignore: depend_on_referenced_packages
 import 'package:booking_barber_app/database/booking_repository.dart';
 import 'package:booking_barber_app/screens/booking_page.dart';
+=======
+import 'dart:math';
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
 // ignore: depend_on_referenced_packages
 import 'package:intl/intl.dart';
 import 'package:flutter/material.dart';
 
+<<<<<<< HEAD
 var repository = BookingRepository();
 
+=======
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
 class HandleBookingPage extends StatelessWidget {
   final DateTime argDate;
   final String argService;
@@ -21,12 +28,20 @@ class HandleBookingPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     String formatedDate = DateFormat('yyyy-MM-dd').format(argDate);
+<<<<<<< HEAD
     return Scaffold(
       backgroundColor: Colors.grey[200],
       appBar: AppBar(
         title: Text('รายละเอียดการจอง'),
         automaticallyImplyLeading: false,
       ),
+=======
+    var rnd = Random().nextInt(1000000);
+    String bookingID = rnd.toString().padLeft(6, '0');
+    return Scaffold(
+      backgroundColor: Colors.grey[200],
+      appBar: AppBar(title: Text('รายละเอียดการจอง')),
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
       body: Center(
         child: Column(
           children: [
@@ -38,6 +53,7 @@ class HandleBookingPage extends StatelessWidget {
             ),
             SizedBox(height: 10),
             Text(
+<<<<<<< HEAD
               'รายละเอียดการจอง',
               style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
             ),
@@ -45,6 +61,16 @@ class HandleBookingPage extends StatelessWidget {
             SizedBox(height: 20),
 
             Container(
+=======
+              'จองคิวสำเร็จ!',
+              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+            ),
+            Text('กรุณาแสดงหน้าจอนี้ต่อพนักงานเมื่อถึงร้าน'),
+            SizedBox(height: 20),
+
+            Container(
+              height: 360,
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
               width: double.infinity,
               padding: EdgeInsets.all(20),
               margin: EdgeInsets.all(10),
@@ -121,10 +147,22 @@ class HandleBookingPage extends StatelessWidget {
                       ),
                     ],
                   ),
+<<<<<<< HEAD
+=======
+                  SizedBox(height: 20),
+                  Divider(thickness: 1),
+                  SizedBox(height: 20),
+                  Text('Booking ID'),
+                  Text(
+                    '#BK-$bookingID',
+                    style: TextStyle(fontSize: 35, fontWeight: FontWeight.bold),
+                  ),
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
                 ],
               ),
             ),
             Padding(
+<<<<<<< HEAD
               padding: EdgeInsets.only(left: 24, right: 24, top: 10),
               child: SizedBox(
                 width: double.infinity,
@@ -153,6 +191,22 @@ class HandleBookingPage extends StatelessWidget {
                       child: Text('ยืนยันการจอง'),
                     ),
                   ],
+=======
+              padding: EdgeInsets.all(24),
+              child: SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: ElevatedButton(
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                  style: ElevatedButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadiusGeometry.circular(12),
+                    ),
+                  ),
+                  child: Text('กลับสู่หน้าหลัก'),
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
                 ),
               ),
             ),
@@ -161,6 +215,7 @@ class HandleBookingPage extends StatelessWidget {
       ),
     );
   }
+<<<<<<< HEAD
 
   void handleBooking(BuildContext context) async {
     final result = await repository.createBooking(
@@ -181,4 +236,6 @@ class HandleBookingPage extends StatelessWidget {
       ).showSnackBar(SnackBar(content: Text(result)));
     }
   }
+=======
+>>>>>>> 8827ce40b5a8d8e67b2da2a3d4c00573249fa29a
 }
